@@ -1,0 +1,26 @@
+{
+    "name": "nw.markdowntables",
+    "image": "nw.markdowntables:main",
+    "initializeCommand": "cd .devcontainer/main && docker build -f Dockerfile -t nw.markdowntables:main ../..",
+    "runArgs": ["--name", "nw.markdowntables-main"],
+    "containerEnv": {
+        "DEVCONTAINER_NAME": "nw.markdowntables",
+        "DOTNET_BIN_PATH": "/workspaces/.dotnet-bin"
+    },
+    "customizations": {
+        "vscode": {
+            "settings": {},
+            "extensions": [
+                "ms-dotnettools.csdevkit",
+                "ms-dotnettools.csharp",
+                "ms-vscode.PowerShell",
+                "shd101wyy.markdown-preview-enhanced"
+            ]
+        }
+    },
+    "mounts": [
+        "source=nw.markdowntables-cache,target=/cache,type=volume",
+        "source=${localEnv:USERPROFILE}/Desktop/nw.markdowntables/,target=/home/nw.markdowntables/,type=bind,consistency=cached"
+    ],
+    "postStartCommand": "bash .devcontainer/main/devcontainer.sh"
+}

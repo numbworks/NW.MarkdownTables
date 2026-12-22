@@ -384,8 +384,3 @@ namespace NW.MarkdownTables.UnitTests
 
     }
 }
-
-/*
-    Author: numbworks@gmail.com
-    Last Update: 18.01.2024
-*/

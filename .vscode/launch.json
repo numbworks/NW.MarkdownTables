@@ -1,0 +1,21 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "Run Program.csx",
+            "type": "coreclr",
+            "request": "launch",
+            "preLaunchTask": "solution: build",
+            "program": "dotnet-script",
+            "args": [
+                "--no-cache",
+                "${workspaceFolder}/scripts/nwlaunchers/Program.csx",
+                "--",
+                "NW.MarkdownTables"
+            ],
+            "cwd": "${workspaceFolder}",
+            "console": "integratedTerminal",
+            "stopAtEntry": false
+        }
+    ]
+}

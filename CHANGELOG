@@ -1,3 +1,10 @@
+v3.0.1
+- Maintenance:
+	- Added support for named devcontainer, tasks.json, nwbuilders, nwlaunchers, nwmakefiles, nwpublishers.
+	- Removed *Client and replaced its functionality with nwlaunchers.
+- Documentation:
+	- Feature: updated to v3.0.1.
+
 v3.0.0 - BREAKING CHANGES
 - Library:
 	- Feature: migrated from .NET Standard 2.1 to .NET 8.0.
