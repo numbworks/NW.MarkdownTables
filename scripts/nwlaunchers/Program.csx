@@ -23,14 +23,17 @@ Type strategiesType = Type.GetType($"NW.MarkdownTables.Strategies.NullHandlingSt
 object throwException = Enum.Parse(strategiesType, "ThrowException");
 
 var car = new { Brand = "Dodge", Model = "Charger", Year = 1966u, Price = 13500u, Currency = "USD" };
-var cars = new[]
-{
-    car,
-    new { Brand = "Hummer", Model = "H2", Year = 2001u, Price = 24200u, Currency = "USD" }
-};
+Type carType = car.GetType();
+var cars = (System.Collections.IList)Activator.CreateInstance(typeof(List<>).MakeGenericType(carType))!;
+cars.Add(car);
+cars.Add(new { Brand = "Hummer", Model = "H2", Year = 2001u, Price = 24200u, Currency = "USD" });
 
-Console.WriteLine(markdownTabulizer.ToMarkdownTable(false, car));
-Console.WriteLine(markdownTabulizer.ToMarkdownTable(false, throwException, cars));
+var toMarkdownTable = ((object)markdownTabulizer).GetType()
+    .GetMethods()
+    .First(m => m.Name == "ToMarkdownTable" && m.GetParameters().Length == 3)
+    .MakeGenericMethod(carType);
+    
+Console.WriteLine(toMarkdownTable.Invoke(markdownTabulizer, new object[] { false, throwException, cars }));
 
 #endregion
 
